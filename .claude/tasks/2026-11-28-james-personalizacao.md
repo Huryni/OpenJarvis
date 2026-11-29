@@ -29,3 +29,12 @@
 
 ## Próximo
 Ver backlog: conectar Google, notas e mensageiro; voz local em pt-BR; P1 (webhook Sendblue); P5 (updater do desktop).
+
+## Continuação (2026-11-28): Google, modelo 4B e voz local
+- **Pedido:** "funcionou, roda o digest" → "sim, faz os dois" (modelo maior + voz local pt-BR).
+- Google conectado pelo usuário com um app OAuth próprio (modo teste). Foi preciso incluir o Gmail dele como usuário de teste.
+- Modelo `qwen3.5:4b` baixado (3,6 GB, roda 100% na GPU) e definido como `default_model` em `~/.openjarvis/config.toml`.
+- eSpeak NG 1.52.0 via winget. O hash confere com o arquivo do release oficial `espeak-ng/espeak-ng`; o MSI **não tem assinatura digital** (o projeto não assina).
+- Extra `voice` instalado (`uv sync --locked --inexact … --extra voice`: kokoro 0.9.4, torch 2.13.0, spacy). Pesos do Kokoro vêm de `hexgrad/Kokoro-82M` (Hugging Face). pip-audit: nada novo além do P4.
+- Digest: `tts_backend = "kokoro"`, `voice_id = "pm_alex"`, `voice_speed = 1.0`. Amostras das vozes `pm_alex`, `pm_santa` e `pf_dora` em `C:\Users\Dani_Hury\Desktop\projetos\james\amostras-voz-james\` (fora do repositório).
+- **Verificação:** `james digest --fresh` gerou texto melhor que o do 2B, já com a Agenda, e o áudio WAV tocou. Ressalvas: o modelo usa o tratamento "Daniel" além do pedido (4 vezes) e listou repetições de aniversários até 2033 (ver P7). Nenhum código alterado nesta etapa; só a configuração local.

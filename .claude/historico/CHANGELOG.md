@@ -2,6 +2,11 @@
 
 Mais recente no topo. Registra só o que o Claude alterou (o `CHANGELOG.md` da raiz é do projeto).
 
+## 2026-11-28 — Modelo 4B e voz local pt-BR (só configuração)
+- **Por quê:** usuário: "sim, faz os dois". Tarefa: [2026-11-28-james-personalizacao](../tasks/2026-11-28-james-personalizacao.md) (seção Continuação).
+- **O que foi feito:** `qwen3.5:4b`, eSpeak NG, extra `voice`, digest com Kokoro `pm_alex`. Nenhum arquivo de código alterado; só `~/.openjarvis/config.toml` (fora do git) e o caderno.
+- **Verificação:** digest gerado com áudio; ver ressalvas (P7, tratamento repetido).
+
 ## 2026-11-28 — Personalização James
 - **Por quê:** usuário: "Peronsalizar pra mim e o nome dele vai mudar para James." Tarefa: [2026-11-28-james-personalizacao](../tasks/2026-11-28-james-personalizacao.md).
 - **O que foi feito:** marca James no frontend e no Tauri, comando `james`, banner, persona pt-BR de mordomo (prompt padrão, SOUL, digest), tema azul-noite e dourado, logo e ícones novos, correção dos alertas de segurança do quinn nos `Cargo.lock`.

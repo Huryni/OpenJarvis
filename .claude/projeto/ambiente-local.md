@@ -26,7 +26,9 @@ cd frontend && npm ci && npm run build && npm test
 ```
 
 ## Estado desta máquina (2026-11-28)
-- Modelo local: `qwen3.5:2b` (Ollama). GPU RTX 3050 6 GB, 23,7 GB de RAM.
+- Modelos locais: `qwen3.5:4b` (padrão, 3,6 GB, 100% GPU) e `qwen3.5:2b`. GPU RTX 3050 6 GB, 23,7 GB de RAM.
+- Voz: extra `voice` (Kokoro + torch) e eSpeak NG 1.52.0 em `C:\Program Files\eSpeak NG\` (MSI sem assinatura digital; hash conferido). Voz do digest `pm_alex`. Áudios ficam em `~/.openjarvis/digests/`.
+- `uv sync` sem `--inexact` e sem `--extra voice` **remove** o Kokoro/torch: use sempre `uv sync --locked --extra dev --extra framework-comparison --extra server --extra desktop --extra voice`.
 - `~/.openjarvis/` criado (config, `SOUL.md`, `USER.md` com o perfil do Daniel, persona `james.md`); telemetria externa desligada.
 - Comando: `uv run james` (ou `jarvis`). Em terminal novo, o PATH já inclui o uv; neste shell do Claude foi preciso apontar para `%LOCALAPPDATA%\Microsoft\WinGet\Packages\astral-sh.uv_…`.
 - Frontend compilado em `src/openjarvis/server/static/` (ignorado pelo git) pelo `vite build`.
