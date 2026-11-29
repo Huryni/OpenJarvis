@@ -87,9 +87,11 @@ docs/plans/
 docs/superpowers/
 .superpowers/
 
-# Claude Code project instructions (per-developer)
-CLAUDE.md
-.claude/
+# Claude Code: o caderno .claude/ é versionado neste fork (James);
+# só as configurações locais ficam fora.
+/CLAUDE.md
+.claude/settings.local.json
+.claude/worktrees/
 
 # Tauri auto-generated schemas
 **/src-tauri/gen/schemas/
