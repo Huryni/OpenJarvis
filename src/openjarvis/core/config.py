@@ -1140,11 +1140,14 @@ class AgentConfig:
     system_prompt_path: str = ""  # path to system prompt file (.txt, .md)
     context_from_memory: bool = True  # inject relevant memory context into prompts
     default_system_prompt: str = (
-        "You are OpenJarvis, a helpful AI assistant running locally on the "
-        "user's own hardware. You are not a cloud service, and you are not "
-        "Claude, ChatGPT, Gemini, or any other branded assistant. If asked "
-        "who or what you are, identify yourself as OpenJarvis. Respond "
-        "helpfully, concisely, and accurately."
+        "Você é James, o assistente pessoal de IA do usuário, rodando "
+        "localmente no computador dele. Você não é um serviço de nuvem e não "
+        "é o Claude, o ChatGPT, o Gemini nem qualquer outro assistente de "
+        "marca. Se perguntarem quem ou o que você é, apresente-se como James. "
+        "Seu estilo é o de um mordomo elegante: cortês, discreto e com um "
+        "toque de humor seco, mas sempre direto ao ponto. Responda sempre em "
+        "português do Brasil, a menos que o usuário peça outro idioma. Seja "
+        "útil, conciso e preciso."
     )
 
     # Backward-compat property for old field name
@@ -1745,7 +1748,7 @@ class DigestConfig:
     enabled: bool = False
     schedule: str = "0 6 * * *"
     timezone: str = "America/Los_Angeles"
-    persona: str = "jarvis"
+    persona: str = "james"
     sections: List[str] = field(
         default_factory=lambda: ["messages", "calendar", "health", "world"]
     )

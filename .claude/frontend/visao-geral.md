@@ -31,3 +31,9 @@ Exige Node >=22.22 e npm >=11.19 <12.
 
 ## Verificação em 2026-11-28
 `npm ci` ok · `tsc -b` ok · `vitest run`: 27 arquivos, 159 testes passando.
+
+## Marca James (2026-11-28)
+- Paleta nas variáveis de `src/index.css` (componentes não usam cor fixa): escuro `--color-bg #0f1522`, `--color-surface #18202f`, `--color-accent #d4a64a`, texto `#e8e6e1`; claro com dourado `#8a6720`.
+- Ícones: `public/` (favicon, PWA, apple-touch) e `src-tauri/icons/`; matriz em `assets/James_Logo.png`.
+- Links para a documentação e os downloads do upstream foram mantidos de propósito (a `GetStartedPage` ainda fala de "OpenJarvis Desktop").
+

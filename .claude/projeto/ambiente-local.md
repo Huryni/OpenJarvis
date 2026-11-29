@@ -25,6 +25,12 @@ uv run ruff check src/ tests/              # = make lint
 cd frontend && npm ci && npm run build && npm test
 ```
 
+## Estado desta máquina (2026-11-28)
+- Modelo local: `qwen3.5:2b` (Ollama). GPU RTX 3050 6 GB, 23,7 GB de RAM.
+- `~/.openjarvis/` criado (config, `SOUL.md`, `USER.md` com o perfil do Daniel, persona `james.md`); telemetria externa desligada.
+- Comando: `uv run james` (ou `jarvis`). Em terminal novo, o PATH já inclui o uv; neste shell do Claude foi preciso apontar para `%LOCALAPPDATA%\Microsoft\WinGet\Packages\astral-sh.uv_…`.
+- Frontend compilado em `src/openjarvis/server/static/` (ignorado pelo git) pelo `vite build`.
+
 ## Armadilhas e cuidados
 - Config e dados do usuário ficam em `~/.openjarvis/` (`config.toml`, tokens OAuth, `scheduler.db`, memória). **Não ler nem exibir credenciais**; não apagar a pasta.
 - Motor padrão é Ollama em `http://localhost:11434`; sem ele, o chat local não responde (o frontend também chama `/api/tags` e `/api/generate` do Ollama direto).

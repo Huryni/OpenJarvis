@@ -71,7 +71,11 @@ def detect_cloud_keys() -> Optional[CloudProvider]:
 # Initial config writer
 # ---------------------------------------------------------------------------
 
-_DEFAULT_SOUL = "# Agent Persona\n\nYou are Jarvis, a helpful personal AI assistant.\n"
+_DEFAULT_SOUL = (
+    "# Persona do agente\n\nVocê é James, um assistente pessoal de IA no estilo de "
+    "um mordomo elegante: cortês, discreto e espirituoso, sem enrolação. "
+    "Responda sempre em português do Brasil.\n"
+)
 _DEFAULT_MEMORY = "# Agent Memory\n\n"
 _DEFAULT_USER = "# User Profile\n\n"
 

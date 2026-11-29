@@ -1,9 +1,9 @@
-# Pasta de gestão do projeto OpenJarvis (fork)
+# Pasta de gestão do projeto James (fork do OpenJarvis)
 
 Esta pasta é o caderno de bordo do Claude para este projeto. Antes de mexer no código, consulte os arquivos abaixo; ao terminar uma tarefa, atualize o histórico e o backlog.
 
 ## Projeto
-- **OpenJarvis**: framework *local-first* de IA pessoal (Stanford), com agentes, ferramentas, memória, motores de inferência locais (Ollama, vLLM, llama.cpp…) e nuvem, e um laço de aprendizado por *traces*. Este é o fork **Huryni/OpenJarvis** do original `open-jarvis/openjarvis`.
+- **OpenJarvis**: framework *local-first* de IA pessoal (Stanford), com agentes, ferramentas, memória, motores de inferência locais (Ollama, vLLM, llama.cpp…) e nuvem, e um laço de aprendizado por *traces*. Este é o fork **Huryni/OpenJarvis** do original `open-jarvis/openjarvis`, personalizado como **James**: assistente do Daniel, em pt-BR, persona de mordomo elegante, tema azul-noite e dourado. O nome mudou só na marca e no comando (`james`, ao lado de `jarvis`); o pacote interno continua `openjarvis`.
 - `src/openjarvis/` — backend Python 3.11–3.13 (CLI `jarvis`, servidor FastAPI). Editável.
 - `rust/` — crates Rust expostas ao Python via PyO3/maturin (`openjarvis-python`). Editável.
 - `frontend/` — React 19 + Vite + Tailwind 4 + Zustand; também é a UI do app desktop Tauri (`frontend/src-tauri/`). Editável.
@@ -31,6 +31,7 @@ Esta pasta é o caderno de bordo do Claude para este projeto. Antes de mexer no 
 5. Datas sempre absolutas (AAAA-MM-DD), nunca "ontem" ou "semana que vem".
 6. Commit, push e PR só quando o usuário pedir; uma branch por tarefa a partir de `main`. PR por padrão no fork (`origin`), nunca no original sem pedido explícito. Nunca exibir nem gravar segredos (`~/.openjarvis/` guarda credenciais e tokens OAuth).
 7. Regras do próprio projeto valem: componentes novos se registram no registry certo (`src/openjarvis/core/registry.py`), eventos via `EventBus`, testes espelhando `src/` em `tests/`, Ruff para estilo (ver `REVIEW.md` e `CONTRIBUTING.md`).
-8. Para trazer novidades do original: `git fetch upstream && git merge upstream/main` (só sob pedido).
+8. **Ao puxar o upstream**, conferir se os pontos de marca James continuam (lista em `tasks/2026-11-28-james-personalizacao.md`, seção "O que foi feito"); conflitos esperados em `core/config.py`, `cli/_banner.py`, `frontend/src/index.css` e nos ícones.
+9. Para trazer novidades do original: `git fetch upstream && git merge upstream/main` (só sob pedido).
 
 > O caderno é versionado no fork desde 2026-11-28 (o `.gitignore` só exclui `/CLAUDE.md` da raiz, `.claude/settings.local.json` e `.claude/worktrees/`). Ao preparar PR para o upstream, não incluir `.claude/` nem o `.gitignore` alterado.

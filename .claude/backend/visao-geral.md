@@ -3,7 +3,8 @@
 Conferido em 2026-11-28 no commit `9c03f6c9`.
 
 ## Stack
-- Python 3.11–3.13, build `hatchling` + `hatch-vcs` (versão vem das tags git). Pacote `OpenJarvis`, entrada `jarvis` (click + rich).
+- Python 3.11–3.13, build `hatchling` + `hatch-vcs` (versão vem das tags git). Pacote `OpenJarvis`, entradas `jarvis` e `james` (mesmo `openjarvis.cli:main`; click + rich).
+- Persona James: `AgentConfig.default_system_prompt` (`core/config.py`), `_DEFAULT_SOUL` (`cli/_bootstrap.py`), persona do digest `configs/openjarvis/prompts/personas/james.md` (procurada em `./configs/...` e depois em `~/.openjarvis/prompts/personas/`).
 - Servidor: FastAPI + uvicorn (extra `server`), porta padrão **8000** (`core/config.py:1166`).
 - Rust: workspace em `rust/` (`rust-toolchain.toml`), extensão PyO3 em `rust/crates/openjarvis-python`, ponte em `src/openjarvis/_rust_bridge.py`. Compilar com `maturin develop`.
 - Extras opcionais relevantes (`pyproject.toml`): `inference-cloud`, `inference-vllm`, `inference-mlx`, `inference-litellm`, `memory-faiss`, `memory-colbert`, `server`, `desktop`, `voice`, `dev`.
@@ -31,4 +32,4 @@ Conferido em 2026-11-28 no commit `9c03f6c9`.
 ## Testes e lint
 - `tests/` espelha `src/`; marcadores `live`, `cloud`, `hub` são excluídos por padrão.
 - `uv run pytest tests/ -n auto -q -m "not live and not cloud and not hub"`; `uv run ruff check src/ tests/`.
-- Ainda não rodados nesta máquina (falta `uv`, ver P2).
+- Rodados em 2026-11-28: ver P6 (76 falhas próprias do Windows, linha de base).

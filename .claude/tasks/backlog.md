@@ -10,15 +10,22 @@ Status: ⬜ a fazer · 🟡 em andamento · ✅ feito · ⏸ aguardando decisão
 ## Média
 | Status | Tarefa | Ref. | Issue | Tamanho |
 |---|---|---|---|---|
-| ⏸ | Instalar `uv`, rodar `uv sync --extra dev --extra server`, `maturin develop`, pytest e ruff; anotar o resultado | P2 | — | M |
-| ⏸ | Decidir o objetivo do fork (personalizar o Jarvis? contribuir com o upstream?) para priorizar o backlog | — | — | P |
+| ⬜ | Conectar Google (Gmail + Agenda + Tarefas): `james connect gdrive` — o usuário faz o OAuth; depois `james digest --fresh` | — | — | P |
+| ⬜ | Conectar notas: Obsidian (caminho do vault) e/ou Notion (integração "James") | — | — | P |
+| ⬜ | Conectar mensageiro: Telegram (bot token) e/ou WhatsApp | — | — | M |
+| ⬜ | Voz local em pt-BR para o digest: instalar extra `voice` (Kokoro; traz torch, vários GB) + espeak-ng e usar voz `pm_alex`/`pf_dora`; hoje `tts_backend = "cartesia"` exige chave paga | — | — | M |
+| ⬜ | Desktop James: resolver o updater (P5) antes de gerar instalador | P5 | — | M |
 
 ## Baixa
 | Status | Tarefa | Ref. | Issue | Tamanho |
 |---|---|---|---|---|
-| ⏸ | Decidir se o caderno `.claude/` deve ser versionado (hoje ignorado pelo `.gitignore`) | P3 | — | P |
+| ⬜ | Traduzir a interface (textos das telas) para pt-BR, se desejado — hoje só o assistente fala pt-BR | — | — | G |
+| ⬜ | Avaliar um modelo maior (ex.: 4B) para respostas melhores em pt-BR; a GPU tem 6 GB | — | — | P |
 
 ## Feito
 | Status | Tarefa | Ref. | Issue | Tamanho |
 |---|---|---|---|---|
 | ✅ 2026-11-28 | Fork + caderno `.claude/` | — | — | M |
+| ✅ 2026-11-28 | Instalar e auditar dependências (uv, Ollama, Python, Rust, npm) | P2 | — | M |
+| ✅ 2026-11-28 | Versionar o caderno (`james/caderno`) | P3 | — | P |
+| ✅ 2026-11-28 | Personalização James: nome, comando, persona pt-BR, perfil, tema e logo (`james/personalizacao`) | — | — | G |
